@@ -1,0 +1,77 @@
+/* ── Scroll wrapper ─────────────────────────────────────── */
+.table-scroll {
+    overflow-x: auto;
+}
+
+/* ── Table base ─────────────────────────────────────────── */
+.tracker-table {
+    width: 100%;
+    font-size: 0.8rem;
+    border-collapse: collapse;
+}
+
+.tracker-table th,
+.tracker-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 4px 8px;
+    border: 1px solid #c8c8c8;
+    white-space: nowrap;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header-row th {
+    background-color: #4472c4;   /* Excel-blue header */
+    color: #ffffff;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ── Row striping ───────────────────────────────────────── */
+.row-even { background-color: #ffffff; }
+.row-odd  { background-color: #f3f6fc; }
+.empty-row { background-color: #f9f9f9; color: #bbb; }
+
+/* ── Column widths ──────────────────────────────────────── */
+.col-sno       { width: 50px; }
+.col-link      { width: 130px; text-align: left; }
+.col-id        { width: 90px; }
+.col-date      { width: 100px; }
+.col-connector { width: 220px; text-align: left; }
+.col-status    { width: 110px; }
+.col-time      { width: 90px; }
+.col-resp      { width: 90px; }
+.col-diff      { width: 90px; }
+
+/* ── Ticket link ────────────────────────────────────────── */
+.col-link a {
+    color: #0070d2;
+    text-decoration: none;
+}
+.col-link a:hover { text-decoration: underline; }
+
+/* ── Status badges ──────────────────────────────────────── */
+.status-closed     { color: #2e844a; font-weight: 600; }
+.status-inprogress { color: #0070d2; font-weight: 600; }
+.status-pending    { color: #dd7a01; font-weight: 600; }
+.status-new        { color: #706e6b; }
+
+/* ── Difficulty badges ──────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-easy    { background: #d4edda; color: #155724; }
+.badge-medium  { background: #fff3cd; color: #856404; }
+.badge-hard    { background: #f8d7da; color: #721c24; }
+.badge-trivial { background: #e2e3e5; color: #383d41; }
+
+/* ── Summary bar ────────────────────────────────────────── */
+.summary-bar {
+    font-size: 0.85rem;
+    color: #3e3e3c;
+    padding: 6px 0;
+}

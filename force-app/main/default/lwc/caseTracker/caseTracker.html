@@ -1,0 +1,88 @@
+<template>
+    <lightning-card title="Case Tracker" icon-name="standard:case">
+
+        <!-- Filter bar -->
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="slds-m-around_medium">
+
+            <!-- Error -->
+            <template if:true={error}>
+                <lightning-formatted-text value={error} class="slds-text-color_error">
+                </lightning-formatted-text>
+            </template>
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading cases…" size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- Table -->
+            <template if:false={isLoading}>
+                <div class="table-scroll">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered tracker-table">
+                        <thead>
+                            <tr class="slds-line-height_reset header-row">
+                                <th scope="col" class="col-sno">S No.</th>
+                                <th scope="col" class="col-link">Ticket Link</th>
+                                <th scope="col" class="col-id">Ticket ID</th>
+                                <th scope="col" class="col-date">Date</th>
+                                <th scope="col" class="col-connector">Connector</th>
+                                <th scope="col" class="col-status">Status</th>
+                                <th scope="col" class="col-time">Time Spent</th>
+                                <th scope="col" class="col-resp">Responses</th>
+                                <th scope="col" class="col-diff">Difficulty</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.caseId} class={row.rowClass}>
+                                    <td class="col-sno">{row.sNo}</td>
+                                    <td class="col-link">
+                                        <a href={row.ticketLink} target="_blank">{row.caseNumber} | Case</a>
+                                    </td>
+                                    <td class="col-id">{row.caseNumber}</td>
+                                    <td class="col-date">{row.dateValue}</td>
+                                    <td class="col-connector">{row.connector}</td>
+                                    <td class="col-status">
+                                        <span class={row.statusClass}>{row.status}</span>
+                                    </td>
+                                    <td class="col-time">{row.timeSpent}</td>
+                                    <td class="col-resp">{row.responses}</td>
+                                    <td class="col-diff">
+                                        <span class={row.diffClass}>{row.difficulty}</span>
+                                    </td>
+                                </tr>
+                            </template>
+
+                            <!-- Empty rows to pad to 20 visible rows like the spreadsheet -->
+                            <template for:each={emptyRows} for:item="er">
+                                <tr key={er.key} class="empty-row">
+                                    <td>{er.sNo}</td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td></td><td></td><td></td><td></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary -->
+                <div class="slds-m-top_small summary-bar">
+                    <span>Total Cases: <strong>{totalCases}</strong></span>
+                    &nbsp;|&nbsp;
+                    <span>Total Time Spent: <strong>{totalTime} mins</strong></span>
+                    &nbsp;|&nbsp;
+                    <span>Total Responses: <strong>{totalResponses}</strong></span>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
